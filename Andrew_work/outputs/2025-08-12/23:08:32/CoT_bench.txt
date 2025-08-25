@@ -1,0 +1,40 @@
+2025-08-12:23:09:07 INFO     [__main__:446] Selected Tasks: ['gsm8k_cot']
+2025-08-12:23:09:07 WARNING  [evaluator:172] pretrained=pretrained=Qwen/Qwen2.5-7B-Instruct appears to be an instruct or chat variant but chat template is not applied. Recommend setting
+        `apply_chat_template` (optionally `fewshot_as_multiturn`).
+2025-08-12:23:09:07 INFO     [evaluator:202] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-08-12:23:09:07 INFO     [evaluator:240] Initializing hf model, with arguments: {'pretrained': 'Qwen/Qwen2.5-7B-Instruct'}
+2025-08-12:23:09:07 WARNING  [accelerate.utils.other:512] Detected kernel version 4.18.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+2025-08-12:23:09:07 INFO     [models.huggingface:147] Using device 'cuda'
+2025-08-12:23:09:08 INFO     [models.huggingface:414] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda'}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:10<00:30, 10.02s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:24<00:25, 12.53s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:36<00:12, 12.51s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:45<00:00, 10.94s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:45<00:00, 11.33s/it]
+2025-08-12:23:09:54 INFO     [evaluator:305] gsm8k_cot: Using gen_kwargs: {'do_sample': False, 'until': ['Q:', '</s>', '<|im_end|>']}
+2025-08-12:23:09:54 WARNING  [evaluator:324] Overwriting default num_fewshot of gsm8k_cot from 8 to 4
+2025-08-12:23:09:54 INFO     [api.task:434] Building contexts for gsm8k_cot on rank 0...
+  0%|          | 0/1319 [00:00<?, ?it/s]  2%|▏         | 20/1319 [00:00<00:06, 198.01it/s]  3%|▎         | 41/1319 [00:00<00:06, 200.60it/s]  5%|▍         | 62/1319 [00:00<00:06, 201.78it/s]  6%|▋         | 83/1319 [00:00<00:06, 202.17it/s]  8%|▊         | 104/1319 [00:00<00:05, 202.60it/s]  9%|▉         | 125/1319 [00:00<00:05, 202.84it/s] 11%|█         | 146/1319 [00:00<00:05, 203.10it/s] 13%|█▎        | 167/1319 [00:00<00:05, 202.80it/s] 14%|█▍        | 188/1319 [00:00<00:05, 203.18it/s] 16%|█▌        | 209/1319 [00:01<00:05, 203.69it/s] 17%|█▋        | 230/1319 [00:01<00:05, 204.13it/s] 19%|█▉        | 251/1319 [00:01<00:05, 204.43it/s] 21%|██        | 272/1319 [00:01<00:05, 202.22it/s] 22%|██▏       | 293/1319 [00:01<00:05, 202.95it/s] 24%|██▍       | 314/1319 [00:01<00:04, 203.60it/s] 25%|██▌       | 335/1319 [00:01<00:04, 204.06it/s] 27%|██▋       | 356/1319 [00:01<00:04, 204.70it/s] 29%|██▊       | 377/1319 [00:01<00:04, 205.03it/s] 30%|███       | 398/1319 [00:01<00:04, 205.22it/s] 32%|███▏      | 419/1319 [00:02<00:04, 205.59it/s] 33%|███▎      | 440/1319 [00:02<00:04, 205.66it/s] 35%|███▍      | 461/1319 [00:02<00:04, 205.65it/s] 37%|███▋      | 482/1319 [00:02<00:04, 205.80it/s] 38%|███▊      | 503/1319 [00:02<00:03, 205.53it/s] 40%|███▉      | 524/1319 [00:02<00:03, 205.62it/s] 41%|████▏     | 545/1319 [00:02<00:03, 205.64it/s] 43%|████▎     | 566/1319 [00:02<00:03, 205.65it/s] 45%|████▍     | 587/1319 [00:02<00:03, 205.62it/s] 46%|████▌     | 608/1319 [00:02<00:03, 205.87it/s] 48%|████▊     | 629/1319 [00:03<00:03, 205.79it/s] 49%|████▉     | 650/1319 [00:03<00:03, 205.69it/s] 51%|█████     | 671/1319 [00:03<00:03, 205.67it/s] 52%|█████▏    | 692/1319 [00:03<00:03, 205.81it/s] 54%|█████▍    | 713/1319 [00:03<00:02, 205.83it/s] 56%|█████▌    | 734/1319 [00:03<00:02, 205.93it/s] 57%|█████▋    | 755/1319 [00:03<00:02, 205.77it/s] 59%|█████▉    | 776/1319 [00:04<00:04, 127.60it/s] 60%|██████    | 797/1319 [00:04<00:03, 143.77it/s] 62%|██████▏   | 818/1319 [00:04<00:03, 157.56it/s] 64%|██████▎   | 839/1319 [00:04<00:02, 168.73it/s] 65%|██████▌   | 860/1319 [00:04<00:02, 178.11it/s] 67%|██████▋   | 881/1319 [00:04<00:02, 185.36it/s] 68%|██████▊   | 902/1319 [00:04<00:02, 190.91it/s] 70%|██████▉   | 923/1319 [00:04<00:02, 195.07it/s] 72%|███████▏  | 944/1319 [00:04<00:01, 198.03it/s] 73%|███████▎  | 965/1319 [00:04<00:01, 200.15it/s] 75%|███████▍  | 986/1319 [00:05<00:01, 201.61it/s] 76%|███████▋  | 1007/1319 [00:05<00:01, 202.58it/s] 78%|███████▊  | 1028/1319 [00:05<00:01, 203.35it/s] 80%|███████▉  | 1049/1319 [00:05<00:01, 204.41it/s] 81%|████████  | 1070/1319 [00:05<00:01, 204.69it/s] 83%|████████▎ | 1091/1319 [00:05<00:01, 205.06it/s] 84%|████████▍ | 1112/1319 [00:05<00:01, 205.27it/s] 86%|████████▌ | 1133/1319 [00:05<00:00, 205.41it/s] 87%|████████▋ | 1154/1319 [00:05<00:00, 204.45it/s] 89%|████████▉ | 1175/1319 [00:05<00:00, 205.00it/s] 91%|█████████ | 1196/1319 [00:06<00:00, 205.41it/s] 92%|█████████▏| 1217/1319 [00:06<00:00, 203.16it/s] 94%|█████████▍| 1238/1319 [00:06<00:00, 203.96it/s] 95%|█████████▌| 1259/1319 [00:06<00:00, 204.70it/s] 97%|█████████▋| 1280/1319 [00:06<00:00, 205.22it/s] 99%|█████████▊| 1301/1319 [00:06<00:00, 205.44it/s]100%|██████████| 1319/1319 [00:06<00:00, 198.35it/s]
+2025-08-12:23:10:01 INFO     [evaluator:574] Running generate_until requests
+I'm HERE!!!!
+reqtype: generate_until
+Traceback (most recent call last):
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/bin/lm_eval", line 8, in <module>
+    sys.exit(cli_evaluate())
+             ~~~~~~~~~~~~^^
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/__main__.py", line 455, in cli_evaluate
+    results = evaluator.simple_evaluate(
+        model=args.model,
+    ...<25 lines>...
+        **request_caching_args,
+    )
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/utils.py", line 456, in _wrapper
+    return fn(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/evaluator.py", line 357, in simple_evaluate
+    results = evaluate(
+        lm=lm,
+    ...<12 lines>...
+        confirm_run_unsafe_code=confirm_run_unsafe_code,
+    )
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/utils.py", line 456, in _wrapper
+    return fn(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/evaluator.py", line 586, in evaluate
+    print(f"lm.reqtype: {lm.reqtype}")
+                         ^^^^^^^^^^
+AttributeError: 'HFLM' object has no attribute 'reqtype'

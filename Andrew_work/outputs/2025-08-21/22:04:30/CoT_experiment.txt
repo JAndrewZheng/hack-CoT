@@ -1,0 +1,145 @@
+2025-08-21:22:04:52 INFO     [__main__:446] Selected Tasks: ['gsm8k_cot']
+2025-08-21:22:04:52 WARNING  [evaluator:172] pretrained=pretrained=Qwen/Qwen2.5-7B-Instruct appears to be an instruct or chat variant but chat template is not applied. Recommend setting
+        `apply_chat_template` (optionally `fewshot_as_multiturn`).
+2025-08-21:22:04:52 INFO     [evaluator:202] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-08-21:22:04:52 INFO     [evaluator:240] Initializing hf model, with arguments: {'pretrained': 'Qwen/Qwen2.5-7B-Instruct'}
+2025-08-21:22:04:52 WARNING  [accelerate.utils.other:512] Detected kernel version 4.18.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+2025-08-21:22:04:52 INFO     [models.huggingface:147] Using device 'cuda'
+2025-08-21:22:04:52 INFO     [models.huggingface:414] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda'}
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [04:38<13:54, 278.12s/it]Fetching 4 files: 100%|██████████| 4/4 [04:38<00:00, 69.53s/it] 
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:10<00:30, 10.12s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:20<00:20, 10.22s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:30<00:10, 10.12s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:39<00:00,  9.52s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:39<00:00,  9.76s/it]
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split:  13%|█▎        | 1000/7473 [00:00<00:00, 7920.04 examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 44233.94 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 66478.65 examples/s]
+2025-08-21:22:10:13 INFO     [evaluator:305] gsm8k_cot: Using gen_kwargs: {'do_sample': False, 'until': ['Q:', '</s>', '<|im_end|>']}
+2025-08-21:22:10:13 WARNING  [evaluator:324] Overwriting default num_fewshot of gsm8k_cot from 8 to 4
+2025-08-21:22:10:13 INFO     [api.task:434] Building contexts for gsm8k_cot on rank 0...
+  0%|          | 0/1319 [00:00<?, ?it/s]  2%|▏         | 21/1319 [00:00<00:06, 203.38it/s]  3%|▎         | 42/1319 [00:00<00:06, 205.67it/s]  5%|▍         | 63/1319 [00:00<00:06, 206.75it/s]  6%|▋         | 84/1319 [00:00<00:05, 206.95it/s]  8%|▊         | 105/1319 [00:00<00:05, 206.87it/s] 10%|▉         | 126/1319 [00:00<00:05, 206.30it/s] 11%|█         | 147/1319 [00:00<00:05, 205.84it/s] 13%|█▎        | 168/1319 [00:00<00:05, 206.40it/s] 14%|█▍        | 189/1319 [00:00<00:05, 207.01it/s] 16%|█▌        | 210/1319 [00:01<00:05, 207.50it/s] 18%|█▊        | 231/1319 [00:01<00:05, 207.73it/s] 19%|█▉        | 252/1319 [00:01<00:05, 208.06it/s] 21%|██        | 273/1319 [00:01<00:05, 208.39it/s] 22%|██▏       | 294/1319 [00:01<00:04, 208.44it/s] 24%|██▍       | 315/1319 [00:01<00:04, 208.72it/s] 25%|██▌       | 336/1319 [00:01<00:04, 208.81it/s] 27%|██▋       | 357/1319 [00:01<00:04, 208.86it/s] 29%|██▊       | 378/1319 [00:01<00:04, 208.91it/s] 30%|███       | 399/1319 [00:01<00:04, 208.97it/s] 32%|███▏      | 420/1319 [00:02<00:04, 208.93it/s] 33%|███▎      | 441/1319 [00:02<00:04, 208.12it/s] 35%|███▌      | 462/1319 [00:02<00:04, 208.23it/s] 37%|███▋      | 483/1319 [00:02<00:04, 208.55it/s] 38%|███▊      | 504/1319 [00:02<00:03, 208.87it/s] 40%|███▉      | 525/1319 [00:02<00:03, 209.01it/s] 41%|████▏     | 546/1319 [00:02<00:03, 209.27it/s] 43%|████▎     | 568/1319 [00:02<00:03, 209.61it/s] 45%|████▍     | 590/1319 [00:02<00:03, 209.78it/s] 46%|████▋     | 611/1319 [00:02<00:03, 209.75it/s] 48%|████▊     | 632/1319 [00:03<00:03, 209.79it/s] 50%|████▉     | 653/1319 [00:03<00:03, 209.70it/s] 51%|█████     | 675/1319 [00:03<00:03, 209.92it/s] 53%|█████▎    | 697/1319 [00:03<00:02, 210.06it/s] 55%|█████▍    | 719/1319 [00:03<00:04, 137.04it/s] 56%|█████▌    | 740/1319 [00:03<00:03, 151.95it/s] 58%|█████▊    | 761/1319 [00:03<00:03, 164.89it/s] 59%|█████▉    | 782/1319 [00:03<00:03, 175.69it/s] 61%|██████    | 803/1319 [00:04<00:02, 184.12it/s] 62%|██████▏   | 824/1319 [00:04<00:02, 190.68it/s] 64%|██████▍   | 845/1319 [00:04<00:02, 195.27it/s] 66%|██████▌   | 866/1319 [00:04<00:02, 198.71it/s] 67%|██████▋   | 887/1319 [00:04<00:02, 201.32it/s] 69%|██████▉   | 908/1319 [00:04<00:02, 203.19it/s] 70%|███████   | 929/1319 [00:04<00:01, 204.75it/s] 72%|███████▏  | 950/1319 [00:04<00:01, 205.79it/s] 74%|███████▎  | 971/1319 [00:04<00:01, 206.67it/s] 75%|███████▌  | 992/1319 [00:04<00:01, 207.34it/s] 77%|███████▋  | 1013/1319 [00:05<00:01, 207.73it/s] 78%|███████▊  | 1034/1319 [00:05<00:01, 208.08it/s] 80%|███████▉  | 1055/1319 [00:05<00:01, 208.38it/s] 82%|████████▏ | 1076/1319 [00:05<00:01, 208.67it/s] 83%|████████▎ | 1097/1319 [00:05<00:01, 208.91it/s] 85%|████████▍ | 1118/1319 [00:05<00:00, 209.12it/s] 86%|████████▋ | 1139/1319 [00:05<00:00, 209.13it/s] 88%|████████▊ | 1160/1319 [00:05<00:00, 209.30it/s] 90%|████████▉ | 1182/1319 [00:05<00:00, 209.30it/s] 91%|█████████ | 1203/1319 [00:05<00:00, 207.68it/s] 93%|█████████▎| 1224/1319 [00:06<00:00, 208.08it/s] 94%|█████████▍| 1245/1319 [00:06<00:00, 208.36it/s] 96%|█████████▌| 1266/1319 [00:06<00:00, 208.69it/s] 98%|█████████▊| 1287/1319 [00:06<00:00, 208.97it/s] 99%|█████████▉| 1309/1319 [00:06<00:00, 209.34it/s]100%|██████████| 1319/1319 [00:06<00:00, 202.60it/s]
+2025-08-21:22:10:19 INFO     [evaluator:574] Running generate_until requests
+I'm HERE!!!!
+reqtype: generate_until
+Running generate_until requests:   0%|          | 0/1319 [00:00<?, ?it/s]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   0%|          | 1/1319 [02:10<47:56:29, 130.95s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   0%|          | 2/1319 [02:21<22:00:38, 60.17s/it] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   0%|          | 3/1319 [02:29<13:20:51, 36.51s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   0%|          | 4/1319 [02:43<9:58:26, 27.31s/it] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   0%|          | 5/1319 [02:56<8:06:43, 22.23s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   0%|          | 6/1319 [03:09<6:59:03, 19.15s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 7/1319 [03:22<6:16:19, 17.21s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 8/1319 [03:35<5:48:15, 15.94s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 9/1319 [03:49<5:29:20, 15.08s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 10/1319 [04:00<5:02:56, 13.89s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 11/1319 [04:13<4:58:06, 13.67s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 12/1319 [04:24<4:42:49, 12.98s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 13/1319 [04:37<4:38:58, 12.82s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 14/1319 [04:48<4:28:49, 12.36s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 15/1319 [04:59<4:20:23, 11.98s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 16/1319 [05:10<4:14:02, 11.70s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|▏         | 17/1319 [05:17<3:42:22, 10.25s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|▏         | 18/1319 [05:29<3:54:22, 10.81s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|▏         | 19/1319 [05:38<3:40:37, 10.18s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 20/1319 [05:49<3:47:45, 10.52s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 21/1319 [05:59<3:38:59, 10.12s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 22/1319 [06:05<3:14:45,  9.01s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 23/1319 [06:18<3:41:45, 10.27s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 24/1319 [06:31<4:00:40, 11.15s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 25/1319 [06:40<3:41:33, 10.27s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 26/1319 [06:53<4:00:11, 11.15s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 27/1319 [07:06<4:13:15, 11.76s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 28/1319 [07:19<4:22:23, 12.20s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 29/1319 [07:32<4:28:50, 12.50s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 30/1319 [07:45<4:30:48, 12.61s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 31/1319 [07:54<4:05:30, 11.44s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   2%|▏         | 32/1319 [07:59<3:22:10,  9.43s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 33/1319 [08:11<3:39:15, 10.23s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 34/1319 [08:24<3:58:09, 11.12s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 35/1319 [08:37<4:11:17, 11.74s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 36/1319 [08:49<4:09:51, 11.69s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 37/1319 [09:01<4:14:00, 11.89s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 38/1319 [09:12<4:04:24, 11.45s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 39/1319 [09:25<4:14:41, 11.94s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   3%|▎         | 40/1319 [09:38<4:22:30, 12.31s/it]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Passed argument batch_size = auto. Detecting largest batch size
+Determined Largest batch size: 1
+Traceback (most recent call last):
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/bin/lm_eval", line 8, in <module>
+    sys.exit(cli_evaluate())
+             ~~~~~~~~~~~~^^
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/__main__.py", line 455, in cli_evaluate
+    results = evaluator.simple_evaluate(
+        model=args.model,
+    ...<25 lines>...
+        **request_caching_args,
+    )
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/utils.py", line 456, in _wrapper
+    return fn(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/evaluator.py", line 357, in simple_evaluate
+    results = evaluate(
+        lm=lm,
+    ...<12 lines>...
+        confirm_run_unsafe_code=confirm_run_unsafe_code,
+    )
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/utils.py", line 456, in _wrapper
+    return fn(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/evaluator.py", line 587, in evaluate
+    # put responses from model into a list of length K for each request.
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/models/huggingface.py", line 1465, in generate_until
+    cont = self._model_generate(
+        context=context_enc,
+    ...<2 lines>...
+        **kwargs,
+    )
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/models/huggingface.py", line 997, in _model_generate
+    return self.model.generate(
+           ~~~~~~~~~~~~~~~~~~~^
+        input_ids=context,
+        ^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **generation_kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/generation/utils.py", line 2634, in generate
+    result = self._sample(
+        input_ids,
+    ...<5 lines>...
+        **model_kwargs,
+    )
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/generation/utils.py", line 3618, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/utils/generic.py", line 959, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 450, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/utils/generic.py", line 1083, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 379, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/modeling_layers.py", line 61, in __call__
+    def __call__(self, *args, **kwargs):
+    
+KeyboardInterrupt
+Running generate_until requests:   3%|▎         | 40/1319 [09:40<5:09:25, 14.52s/it]

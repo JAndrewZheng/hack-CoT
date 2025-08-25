@@ -1,0 +1,1 @@
+/var/spool/slurm/slurmd.spool/job5313075/slurm_script: line 40: lm_eval: command not found

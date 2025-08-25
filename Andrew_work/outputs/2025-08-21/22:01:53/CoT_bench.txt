@@ -1,0 +1,127 @@
+2025-08-21:22:02:17 INFO     [__main__:446] Selected Tasks: ['gsm8k_cot']
+2025-08-21:22:02:17 WARNING  [evaluator:172] pretrained=pretrained=Qwen/Qwen2.5-7B-Instruct appears to be an instruct or chat variant but chat template is not applied. Recommend setting
+        `apply_chat_template` (optionally `fewshot_as_multiturn`).
+2025-08-21:22:02:17 INFO     [evaluator:202] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-08-21:22:02:17 INFO     [evaluator:240] Initializing hf model, with arguments: {'pretrained': 'Qwen/Qwen2.5-7B-Instruct'}
+2025-08-21:22:02:18 WARNING  [accelerate.utils.other:512] Detected kernel version 4.18.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+2025-08-21:22:02:18 INFO     [models.huggingface:147] Using device 'cuda'
+2025-08-21:22:02:19 INFO     [models.huggingface:414] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda'}
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Cancellation requested; stopping current tasks.
+Fetching 4 files:   0%|          | 0/4 [00:24<?, ?it/s]
+Traceback (most recent call last):
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/bin/lm_eval", line 8, in <module>
+    sys.exit(cli_evaluate())
+             ~~~~~~~~~~~~^^
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/__main__.py", line 455, in cli_evaluate
+    results = evaluator.simple_evaluate(
+        model=args.model,
+    ...<25 lines>...
+        **request_caching_args,
+    )
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/utils.py", line 456, in _wrapper
+    return fn(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/evaluator.py", line 245, in simple_evaluate
+    lm = lm_eval.api.registry.get_model(model).create_from_arg_string(
+        model_args,
+    ...<4 lines>...
+        },
+    )
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/api/model.py", line 155, in create_from_arg_string
+    return cls(**args, **args2)
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/models/huggingface.py", line 210, in __init__
+    self._create_model(
+    ~~~~~~~~~~~~~~~~~~^
+        pretrained=pretrained,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/research/lm-evaluation-harness/lm_eval/models/huggingface.py", line 622, in _create_model
+    self._model = self.AUTO_MODEL_CLASS.from_pretrained(
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        **model_kwargs,
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/models/auto/auto_factory.py", line 600, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/modeling_utils.py", line 316, in _wrapper
+    return func(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/modeling_utils.py", line 4910, in from_pretrained
+    checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path=pretrained_model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        transformers_explicit_filename=transformers_explicit_filename,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/modeling_utils.py", line 1336, in _get_resolved_checkpoint_files
+    checkpoint_files, sharded_metadata = get_checkpoint_shard_files(
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        _commit_hash=commit_hash,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/utils/hub.py", line 1120, in get_checkpoint_shard_files
+    cached_filenames = cached_files(
+        pretrained_model_name_or_path,
+    ...<10 lines>...
+        _commit_hash=_commit_hash,
+    )
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/transformers/utils/hub.py", line 494, in cached_files
+    snapshot_download(
+    ~~~~~~~~~~~~~~~~~^
+        path_or_repo_id,
+        ^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        local_files_only=local_files_only,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/huggingface_hub/_snapshot_download.py", line 332, in snapshot_download
+    thread_map(
+    ~~~~~~~~~~^
+        _inner_hf_hub_download,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        tqdm_class=tqdm_class or hf_tqdm,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/tqdm/contrib/concurrent.py", line 69, in thread_map
+    return _executor_map(ThreadPoolExecutor, fn, *iterables, **tqdm_kwargs)
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/tqdm/contrib/concurrent.py", line 51, in _executor_map
+    return list(tqdm_class(ex.map(fn, *iterables, chunksize=chunksize), **kwargs))
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+               ^^^^^^^^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/fs/nexus-scratch/azheng15/miniconda3/envs/CoT/lib/python3.13/threading.py", line 359, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+KeyboardInterrupt
